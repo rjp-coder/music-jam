@@ -13,7 +13,13 @@ const config: Partial<VitePWAOptions> = {
     // type: "module",
   },
   workbox: {
-    globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
+    globPatterns: ["**/*.{js,css,html,svg,png,ico,mp3,mp4}"],
+    // Vike pre-renders index.html after the service worker is generated, so the
+    // glob above can't find it. Without this entry the navigation fallback
+    // throws "non-precached-url" and the service worker fails to register.
+    additionalManifestEntries: [
+      { url: "index.html", revision: new Date().toISOString() },
+    ],
     cleanupOutdatedCaches: true,
     clientsClaim: true,
   },

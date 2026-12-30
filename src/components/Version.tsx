@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { reloadToLatest } from "../utils/reloadToLatest";
 
 function getShorterTimestamp(timestampStr) {
   return timestampStr.substring(0, timestampStr.length - 8);
@@ -17,7 +18,7 @@ export const Version = () => {
       banner.style =
         "position: fixed; bottom: 0; width: 100%; padding: 12px; background: #333; color: white; text-align: center; cursor: pointer;";
       banner.onclick = () => {
-        location.reload();
+        reloadToLatest();
       };
       document.body.appendChild(banner);
     }
@@ -55,7 +56,7 @@ export const Version = () => {
       </span>
       {newV && (
         <motion.span
-          onClick={() => window.location.reload()}
+          onClick={() => reloadToLatest()}
           className="cursor-pointer text-transparent bg-clip-text font-bold text-sm "
           style={{
             // duplicate the rainbow gradient horizontally for seamless looping

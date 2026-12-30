@@ -19,16 +19,16 @@ export type Instruments = typeof instruments;
 
 export type InstrumentName = keyof Instruments;
 
-const instrumentOptions = {
-  piano: [4, 0, 0.4],
-  saxophone: [0.4, 0, 0.4],
-  xylophone: [2, 1, 4],
-  harp: [2, 0.4, 1],
-  guitar: [2, 0, 0.5],
-  flute: [1, 0, 1],
-};
+// const instrumentOptions = {
+//   piano: [4, 0, 0.4],
+//   saxophone: [0.4, 0, 0.4],
+//   xylophone: [2, 1, 4],
+//   harp: [2, 0.4, 1],
+//   guitar: [2, 0, 0.5],
+//   flute: [1, 0, 1],
+// };
 
-console.log(instrumentOptions);
+// console.log(instrumentOptions);
 
 export const checkInstrumentsLoaded = () => {
   return { piano: true, xylophone: false };

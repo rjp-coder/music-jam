@@ -34,7 +34,7 @@ export default defineConfig({
     visualizer(),
     VitePWA(pwaConfig),
     versionPlugin(),
-    vike({ prerender: true }),
+    vike(),
   ],
   // test: { include: ["./src/**/*.test.tsx?"] },
 });
